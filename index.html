@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مضيف أهل العباء - مملكة البحرين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f4c3a;
+            --secondary: #c59b27;
+            --bg: #f4f6f5;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), #082e23);
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            border-bottom: 4px solid var(--secondary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        header h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.4rem; }
+        header p { color: #e2e8f0; font-size: 1.1rem; }
+        
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+        .section-title {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid #ddd;
+        }
+        .section-title h2 { color: var(--primary); font-size: 1.5rem; }
+        .admin-link {
+            text-decoration: none; background: var(--primary); color: white;
+            padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.9rem; transition: 0.3s;
+        }
+        .admin-link:hover { background: var(--secondary); }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        .news-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        .news-card:hover { transform: translateY(-4px); }
+        .news-img {
+            width: 100%; height: 220px; object-fit: cover;
+            background: #e5e7eb; cursor: pointer;
+        }
+        .news-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
+        .news-date { font-size: 0.85rem; color: #6b7280; margin-bottom: 0.5rem; }
+        .news-title { font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 0.75rem; }
+        .news-content { color: #374151; font-size: 1rem; white-space: pre-line; flex: 1; }
+        
+        .download-btn {
+            margin-top: 1rem; display: inline-block; text-align: center;
+            background: #f3f4f6; color: var(--primary); border: 1px solid #d1d5db;
+            padding: 0.5rem; border-radius: 6px; text-decoration: none; font-weight: 600;
+            font-size: 0.9rem; transition: 0.2s;
+        }
+        .download-btn:hover { background: var(--primary); color: white; }
+
+        .empty-state { text-align: center; padding: 3rem; color: #6b7280; grid-column: 1 / -1; }
+        footer { text-align: center; padding: 1.5rem; color: #6b7280; font-size: 0.9rem; margin-top: 3rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>مضيف أهل العباء</h1>
+    <p>مملكة البحرين - البوابة الإخبارية والفعاليات</p>
+</header>
+
+<div class="container">
+    <div class="section-title">
+        <h2>أحدث الأخبار والإعلانات</h2>
+        <a href="/admin.html" class="admin-link">لوحة الإدارة</a>
+    </div>
+
+    <div id="newsContainer" class="news-
