@@ -18,6 +18,7 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
         body {
             font-family: 'Tajawal', sans-serif;
             background-color: var(--dark-bg);
@@ -30,7 +31,7 @@
             border: 0;
             height: 2px;
             background: linear-gradient(to left, transparent, var(--accent-red), transparent);
-            margin: 1.2rem 0;
+            margin: 1.4rem 0;
             opacity: 0.8;
         }
 
@@ -38,7 +39,7 @@
         .hero-banner {
             position: relative;
             width: 100%;
-            min-height: 52vh;
+            min-height: 50vh;
             background-image: linear-gradient(
                 to bottom,
                 rgba(13, 7, 7, 0.35) 0%,
@@ -86,13 +87,16 @@
             border-radius: 6px;
         }
 
-        /* قائمة الأقسام داخل المحتوى */
         .container {
             width: 90%;
-            max-width: 850px;
+            max-width: 950px;
             margin: 2.5rem auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
         }
 
+        /* صندوق الأقسام والقائمة في أعلاه */
         .sections-box {
             background: linear-gradient(145deg, #1a0f0f, #120909);
             border: 1px solid var(--border-color);
@@ -110,51 +114,97 @@
             color: #fff;
         }
 
-        .sections-heading i {
-            color: var(--accent-red);
-        }
+        .sections-heading i { color: var(--accent-red); }
 
-        .sections-menu {
+        /* القائمة في أعلى الأقسام */
+        .top-sections-menu {
             list-style: none;
             display: flex;
-            flex-direction: column;
-            gap: 1rem;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        .section-row-link {
+        .top-sections-menu li {
+            flex: 1 1 220px;
+        }
+
+        .menu-pill-link {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px 16px;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1.1rem 1.4rem;
+            border-radius: 10px;
             color: var(--text-light);
             text-decoration: none;
             font-weight: 700;
-            font-size: 1.15rem;
+            font-size: 1.05rem;
             transition: all 0.25s ease;
         }
 
-        .section-row-link:hover {
+        .menu-pill-link i {
+            color: #ff6b6b;
+            font-size: 1.15rem;
+        }
+
+        .menu-pill-link:hover {
             background: var(--primary-red);
             border-color: var(--accent-red);
-            transform: translateX(-4px);
+            transform: translateY(-2px);
         }
 
-        .section-row-left {
+        .menu-pill-link:hover i {
+            color: #fff;
+        }
+
+        /* قسم معلومات عنا */
+        .about-box {
+            background: linear-gradient(145deg, #1a0f0f, #120909);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .about-text {
+            color: #dfd7d7;
+            font-size: 1.08rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-grid {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .about-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 1.3rem;
+        }
+
+        .about-card h3 {
+            color: #ff6b6b;
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 8px;
         }
 
-        .section-row-left i {
-            color: #ff6b6b;
-            font-size: 1.3rem;
-        }
-
-        .section-row-link:hover .section-row-left i {
-            color: #fff;
+        .about-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
         }
 
         /* التذييل وحسابات التواصل */
@@ -198,7 +248,6 @@
 
         @media (max-width: 600px) {
             .main-logo-img { max-width: 270px; }
-            .section-row-link { font-size: 1rem; padding: 1rem; }
             .social-link-btn { width: 100%; justify-content: center; }
         }
     </style>
@@ -210,41 +259,73 @@
             <div class="right-logo-wrapper">
                 <img src="image_be668db9-removebg-preview.png" alt="شعار مضيف أهل العباء عليهم السلام" class="main-logo-img">
                 <p class="banner-subtitle">
-                    منصة مضيف أهل العباء — اختر القسم من القائمة أدناه.
+                    البوابة الرقمية الرسمية لخدمة الزوار ومتابعة فعاليات وأخبار مضيف أهل العباء.
                 </p>
             </div>
         </div>
     </header>
 
     <main class="container">
+
+        <!-- قسم الأقسام وفي أعلاه القائمة المطلوبة -->
         <section class="sections-box">
             <h1 class="sections-heading">
                 <i class="fa-solid fa-layer-group"></i>
                 الأقسام
             </h1>
 
-            <ul class="sections-menu">
+            <!-- القائمة في أعلى الأقسام -->
+            <ul class="top-sections-menu">
                 <li>
-                    <a href="social.html" class="section-row-link">
-                        <span class="section-row-left">
-                            <i class="fa-solid fa-users"></i>
-                            <span>منصة التواصل الاجتماعي (social)</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-left"></i>
+                    <a href="social.html" class="menu-pill-link">
+                        <i class="fa-solid fa-users"></i>
+                        <span>منصة التواصل الاجتماعي (social)</span>
                     </a>
                 </li>
                 <li>
-                    <a href="news.html" class="section-row-link">
-                        <span class="section-row-left">
-                            <i class="fa-solid fa-newspaper"></i>
-                            <span>منصة الأخبار (news)</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-left"></i>
+                    <a href="news.html" class="menu-pill-link">
+                        <i class="fa-solid fa-newspaper"></i>
+                        <span>الأخبار (news)</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#about-us" class="menu-pill-link">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>معلومات عنا</span>
                     </a>
                 </li>
             </ul>
             <hr class="list-divider">
         </section>
+
+        <!-- قسم معلومات عنا -->
+        <section id="about-us" class="about-box">
+            <h2 class="sections-heading">
+                <i class="fa-solid fa-mosque"></i>
+                معلومات عنا
+            </h2>
+
+            <p class="about-text">
+                <strong>مضيف أهل العباء (عليهم السلام)</strong> هو مبادرة خدمية ومجتمعية تُعنى بإحياء المناسبات الدينية وتقديم الضيافة والخدمات التطوعية للزوار والمشاركين بروح التعاون والعطاء. تهدف هذه المنصة الرقمية إلى ربط المجتمع بأنشطة المضيف ونشر الأخبار والتغطيات الإعلامية بكل شفافية وتنظيم.
+            </p>
+
+            <ul class="about-grid">
+                <li class="about-card">
+                    <h3><i class="fa-solid fa-hand-holding-heart"></i> رسالتنا</h3>
+                    <p>تقديم أرقى مستويات الخدمة والضيافة في المناسبات الدينية والاجتماعية بروح تطوعية منظمة.</p>
+                </li>
+                <li class="about-card">
+                    <h3><i class="fa-solid fa-eye"></i> رؤيتنا</h3>
+                    <p>توظيف التقنية الحديثة لتسهيل التواصل مع الجمهور وتوثيق كافة الفعاليات والأنشطة الخدمية.</p>
+                </li>
+                <li class="about-card">
+                    <h3><i class="fa-solid fa-people-group"></i> كوادرنا</h3>
+                    <p>فريق متكامل من اللجان التنظيمية والخدمية والإعلامية يعملون بروح الفريق الواحد.</p>
+                </li>
+            </ul>
+            <hr class="list-divider">
+        </section>
+
     </main>
 
     <footer>
