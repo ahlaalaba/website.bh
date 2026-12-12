@@ -30,19 +30,18 @@
             border: 0;
             height: 2px;
             background: linear-gradient(to left, transparent, var(--accent-red), transparent);
-            margin: 1.4rem 0;
+            margin: 1.2rem 0;
             opacity: 0.8;
         }
 
-        /* البنر العلوي */
         .hero-banner {
             position: relative;
             width: 100%;
-            min-height: 48vh;
+            min-height: 44vh;
             background-image: linear-gradient(
                 to bottom,
                 rgba(13, 7, 7, 0.35) 0%,
-                rgba(13, 7, 7, 0.75) 75%,
+                rgba(13, 7, 7, 0.78) 75%,
                 var(--dark-bg) 100%
             ), url('download.jpg');
             background-size: cover;
@@ -50,35 +49,139 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 2rem 5%;
+            padding: 1.5rem 5%;
             border-bottom: 2px solid var(--border-color);
         }
 
-        .banner-main-content {
+        .banner-main-content { display: flex; align-items: center; justify-content: flex-start; width: 100%; }
+        .right-logo-wrapper { display: flex; flex-direction: column; align-items: flex-start; max-width: 550px; }
+        .main-logo-img { width: 100%; max-width: 320px; height: auto; margin-bottom: 0.8rem; }
+        .banner-subtitle {
+            font-size: 1.05rem;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 8px 16px;
+            border-right: 4px solid var(--accent-red);
+            border-radius: 6px;
+        }
+
+        .top-content-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: -2rem auto 2rem auto;
+            position: relative;
+            z-index: 3;
+        }
+
+        #news-platform {
+            background: linear-gradient(145deg, #1a0f0f, #120909);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.8rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+        }
+
+        .section-header {
             display: flex;
             align-items: center;
-            justify-content: flex-start;
-            width: 100%;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.5rem;
         }
 
-        .right-logo-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            max-width: 550px;
-            text-align: right;
-        }
+        .section-title { display: flex; align-items: center; gap: 10px; font-size: 1.6rem; font-weight: 800; }
+        .section-title i { color: var(--accent-red); }
 
-        .main-logo-img {
-            width: 100%;
-            max-width: 350px;
-            height: auto;
-            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.85));
-            margin-bottom: 1rem;
+        .section-switch-list { list-style: none; display: flex; gap: 0.6rem; flex-wrap: wrap; }
+        .section-switch-list a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-color);
+            font-size: 0.88rem;
         }
+        .section-switch-list a.active, .section-switch-list a:hover { background: var(--primary-red); }
 
-        .banner-subtitle {
-            font-size: 1.1rem;
-            color: #e6dada;
-            background: rgba(0, 0, 0, 0.6);
-            padding: 10px
+        .news-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.3rem; }
+        .news-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; padding: 1.4rem; }
+        .news-badge {
+            display: inline-block; background: rgba(217, 30, 24, 0.15); color: #ff6b6b;
+            padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.7rem;
+        }
+        .news-card h3 { font-size: 1.2rem; margin-bottom: 0.6rem; }
+        .news-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        footer {
+            background: #080404; border-top: 2px solid var(--border-color);
+            padding: 2.2rem 5%; text-align: center; margin-top: 2rem;
+        }
+        .footer-accounts-box { max-width: 750px; margin: 0 auto 1.2rem auto; }
+        .social-accounts-footer { list-style: none; display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+        .social-link-btn {
+            display: inline-flex; align-items: center; gap: 10px; padding: 11px 24px;
+            border-radius: 50px; text-decoration: none; font-weight: 700; color: #fff;
+        }
+        .btn-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .btn-youtube { background: #ff0000; }
+        .copyright { color: var(--text-muted); font-size: 0.9rem; }
+
+        @media (max-width: 600px) { .main-logo-img { max-width: 250px; } .social-link-btn { width: 100%; justify-content: center; } }
+    </style>
+</head>
+<body>
+
+    <header class="hero-banner">
+        <div class="banner-main-content">
+            <div class="right-logo-wrapper">
+                <img src="image_be668db9-removebg-preview.png" alt="شعار مضيف أهل العباء عليهم السلام" class="main-logo-img">
+                <p class="banner-subtitle">منصة الأخبار (news) — مضيف أهل العباء.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="top-content-container">
+        <section id="news-platform">
+            <div class="section-header">
+                <h1 class="section-title"><i class="fa-solid fa-bullhorn"></i> الأخبار (news)</h1>
+                <ul class="section-switch-list">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="social.html">social</a></li>
+                    <li><a href="news.html" class="active">news</a></li>
+                    <li><a href="about.html">معلومات عنا</a></li>
+                </ul>
+            </div>
+
+            <ul class="news-grid">
+                <li class="news-card">
+                    <span class="news-badge">إعلان</span>
+                    <h3>انطلاق منصة مضيف أهل العباء</h3>
+                    <p>متابعة آخر الأخبار والأنشطة والخدمات المقدمة للزوار والمشاركين.</p>
+                </li>
+                <li class="news-card">
+                    <span class="news-badge">فعاليات</span>
+                    <h3>البرامج القادمة</h3>
+                    <p>الإعلان عن مواعيد المناسبات والاستعدادات التنظيمية للمضيف.</p>
+                </li>
+            </ul>
+            <hr class="list-divider">
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-accounts-box">
+            <ul class="social-accounts-footer">
+                <li><a href="https://www.instagram.com/ahlaalaba/" target="_blank" rel="noopener noreferrer" class="social-link-btn btn-instagram"><i class="fa-brands fa-instagram"></i> <span>حساب الإنستغرام (@ahlaalaba)</span></a></li>
+                <li><a href="https://www.youtube.com/@Ahlaalaba" target="_blank" rel="noopener noreferrer" class="social-link-btn btn-youtube"><i class="fa-brands fa-youtube"></i> <span>قناة اليوتيوب (@Ahlaalaba)</span></a></li>
+            </ul>
+            <hr class="list-divider">
+        </div>
+        <p class="copyright">جميع الحقوق محفوظة &copy; 2026 - منصة مضيف أهل العباء</p>
+    </footer>
+
+</body>
+</html>
