@@ -23,6 +23,7 @@
             background-color: var(--dark-bg);
             color: var(--text-light);
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
         .list-divider {
@@ -33,67 +34,31 @@
             opacity: 0.8;
         }
 
+        /* البنر العلوي بدون قوائم في الأعلى */
         .hero-banner {
             position: relative;
             width: 100%;
-            min-height: 45vh;
+            min-height: 48vh;
             background-image: linear-gradient(
                 to bottom,
-                rgba(13, 7, 7, 0.4) 0%,
-                rgba(13, 7, 7, 0.8) 75%,
+                rgba(13, 7, 7, 0.35) 0%,
+                rgba(13, 7, 7, 0.75) 75%,
                 var(--dark-bg) 100%
             ), url('download.jpg');
             background-size: cover;
             background-position: center center;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            padding: 1.5rem 5%;
+            justify-content: center;
+            padding: 2rem 5%;
             border-bottom: 2px solid var(--border-color);
         }
-
-        .banner-top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .custom-brand-badge {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(24, 16, 16, 0.85);
-            border: 1px solid var(--border-color);
-            padding: 8px 16px;
-            border-radius: 50px;
-        }
-
-        .custom-brand-badge i { color: var(--accent-red); }
-        .nav-wrapper { display: flex; flex-direction: column; }
-        .nav-links { list-style: none; display: flex; gap: 0.8rem; flex-wrap: wrap; }
-        .nav-links a {
-            color: var(--text-light);
-            text-decoration: none;
-            font-weight: 700;
-            padding: 8px 18px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.08);
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .nav-links a:hover, .nav-links a.active { background: var(--primary-red); }
 
         .banner-main-content {
             display: flex;
             align-items: center;
             justify-content: flex-start;
-            margin: auto 0;
-            padding: 1.5rem 0;
+            width: 100%;
         }
 
         .right-logo-wrapper {
@@ -101,18 +66,26 @@
             flex-direction: column;
             align-items: flex-start;
             max-width: 550px;
+            text-align: right;
         }
 
-        .main-logo-img { width: 100%; max-width: 340px; height: auto; margin-bottom: 0.8rem; }
+        .main-logo-img {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.85));
+            margin-bottom: 1rem;
+        }
+
         .banner-subtitle {
             font-size: 1.1rem;
+            color: #e6dada;
             background: rgba(0, 0, 0, 0.6);
-            padding: 8px 16px;
+            padding: 10px 18px;
             border-right: 4px solid var(--accent-red);
             border-radius: 6px;
         }
 
-        /* محتوى قسم الأخبار */
         .container {
             width: 90%;
             max-width: 1100px;
@@ -120,6 +93,11 @@
         }
 
         .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
             border-bottom: 2px solid var(--border-color);
             padding-bottom: 0.8rem;
             margin-bottom: 1.8rem;
@@ -134,6 +112,29 @@
         }
 
         .section-title i { color: var(--accent-red); }
+
+        .section-switch-list {
+            list-style: none;
+            display: flex;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+        }
+
+        .section-switch-list a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 7px 15px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+        }
+
+        .section-switch-list a:hover {
+            background: var(--primary-red);
+        }
 
         .news-grid {
             list-style: none;
@@ -207,10 +208,12 @@
             text-decoration: none;
             font-weight: 700;
             color: #fff;
+            transition: transform 0.3s ease;
         }
 
         .btn-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
         .btn-youtube { background: #ff0000; }
+        .social-link-btn:hover { transform: translateY(-3px); }
         .copyright { color: var(--text-muted); font-size: 0.9rem; }
 
         @media (max-width: 600px) {
@@ -222,23 +225,6 @@
 <body>
 
     <header class="hero-banner">
-        <div class="banner-top-bar">
-            <div class="custom-brand-badge">
-                <i class="fa-solid fa-mosque"></i>
-                <span>قسم الأخبار | مضيف أهل العباء</span>
-            </div>
-
-            <!-- القائمة 1 + خط تحتها -->
-            <nav class="nav-wrapper">
-                <ul class="nav-links">
-                    <li><a href="index.html"><i class="fa-solid fa-house"></i> الرئيسية</a></li>
-                    <li><a href="social.html"><i class="fa-solid fa-users"></i> 1- social</a></li>
-                    <li><a href="news.html" class="active"><i class="fa-solid fa-newspaper"></i> 2- news</a></li>
-                </ul>
-                <hr class="list-divider">
-            </nav>
-        </div>
-
         <div class="banner-main-content">
             <div class="right-logo-wrapper">
                 <img src="image_be668db9-removebg-preview.png" alt="شعار مضيف أهل العباء عليهم السلام" class="main-logo-img">
@@ -254,19 +240,23 @@
                     <i class="fa-solid fa-bullhorn"></i>
                     منصة الأخبار (News)
                 </h1>
+
+                <ul class="section-switch-list">
+                    <li><a href="index.html"><i class="fa-solid fa-house"></i> الرئيسية</a></li>
+                    <li><a href="social.html"><i class="fa-solid fa-users"></i> 1- social</a></li>
+                </ul>
             </div>
 
-            <!-- القائمة 2 + خط تحتها -->
             <ul class="news-grid">
                 <li class="news-card">
                     <div>
-                        <span class="news-badge">اخبار</span>
+                        <span class="news-badge">إعلان هام</span>
                         <h3>انطلاق البوابة الإلكترونية لمضيف أهل العباء</h3>
-                        <p>تتم افتتاح موقع مضيف أهل العباء.</p>
+                        <p>تم تدشين المنصة الرسمية لتسهيل الوصول إلى كافة الأخبار والأنشطة والبرامج الخدمية للمضيف على مدار الساعة.</p>
                     </div>
                     <div class="news-footer">
-                        <span><i class="fa-regular fa-calendar"></i> 12/12/2026</span>
-                        <span>إدارة مضيف مضيف أهل العباء</span>
+                        <span><i class="fa-regular fa-calendar"></i> تحديث إداري</span>
+                        <span>اللجنة الإعلامية</span>
                     </div>
                 </li>
 
@@ -299,7 +289,6 @@
     </main>
 
     <footer>
-        <!-- القائمة 3 + خط تحتها -->
         <div class="footer-accounts-box">
             <ul class="social-accounts-footer">
                 <li>
