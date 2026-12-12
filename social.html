@@ -68,4 +68,154 @@
             color: #e6dada;
             background: rgba(0, 0, 0, 0.6);
             padding: 8px 16px;
-            border-right: 4
+            border-right: 4px solid var(--accent-red);
+            border-radius: 6px;
+        }
+
+        /* المحتوى في الأعلى مباشرة */
+        .top-content-container {
+            width: 90%;
+            max-width: 1000px;
+            margin: -2rem auto 2rem auto;
+            position: relative;
+            z-index: 3;
+        }
+
+        #social-media {
+            background: linear-gradient(145deg, #1a0f0f, #120909);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.8rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title { display: flex; align-items: center; gap: 10px; font-size: 1.6rem; font-weight: 800; }
+        .section-title i { color: var(--accent-red); }
+
+        .section-switch-list { list-style: none; display: flex; gap: 0.6rem; flex-wrap: wrap; }
+        .section-switch-list a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-color);
+            font-size: 0.88rem;
+            transition: all 0.25s ease;
+        }
+        .section-switch-list a.active, .section-switch-list a:hover { background: var(--primary-red); }
+
+        .social-links-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .social-links-list li {
+            flex: 1 1 240px;
+        }
+
+        .social-card-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #fff;
+            transition: transform 0.25s ease;
+        }
+
+        .social-card-link:hover { transform: translateY(-3px); }
+        .btn-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .btn-youtube { background: #ff0000; }
+
+        footer {
+            background: #080404; border-top: 2px solid var(--border-color);
+            padding: 2.2rem 5%; text-align: center; margin-top: 2rem;
+        }
+        .footer-accounts-box { max-width: 750px; margin: 0 auto 1.2rem auto; }
+        .social-accounts-footer { list-style: none; display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+        .social-link-btn {
+            display: inline-flex; align-items: center; gap: 10px; padding: 11px 24px;
+            border-radius: 50px; text-decoration: none; font-weight: 700; color: #fff;
+        }
+        .copyright { color: var(--text-muted); font-size: 0.9rem; }
+
+        @media (max-width: 600px) {
+            .main-logo-img { max-width: 250px; }
+            .social-link-btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-banner">
+        <div class="banner-main-content">
+            <div class="right-logo-wrapper">
+                <img src="image_be668db9-removebg-preview.png" alt="شعار مضيف أهل العباء عليهم السلام" class="main-logo-img">
+                <p class="banner-subtitle">منصة التواصل الاجتماعي (social) — مضيف أهل العباء.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="top-content-container">
+        <section id="social-media">
+            <div class="section-header">
+                <h1 class="section-title"><i class="fa-solid fa-comments"></i> منصة التواصل الاجتماعي (social)</h1>
+                <ul class="section-switch-list">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="social.html" class="active">social</a></li>
+                    <li><a href="news.html">news</a></li>
+                    <li><a href="about.html">معلومات عنا</a></li>
+                </ul>
+            </div>
+
+            <ul class="social-links-list">
+                <li>
+                    <a href="https://www.instagram.com/ahlaalaba/" target="_blank" rel="noopener noreferrer" class="social-card-link btn-instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                        <span>حساب الإنستغرام (@ahlaalaba)</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.youtube.com/@Ahlaalaba" target="_blank" rel="noopener noreferrer" class="social-card-link btn-youtube">
+                        <i class="fa-brands fa-youtube"></i>
+                        <span>قناة اليوتيوب (@Ahlaalaba)</span>
+                    </a>
+                </li>
+            </ul>
+            <hr class="list-divider">
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-accounts-box">
+            <ul class="social-accounts-footer">
+                <li><a href="https://www.instagram.com/ahlaalaba/" target="_blank" rel="noopener noreferrer" class="social-link-btn btn-instagram"><i class="fa-brands fa-instagram"></i> <span>حساب الإنستغرام (@ahlaalaba)</span></a></li>
+                <li><a href="https://www.youtube.com/@Ahlaalaba" target="_blank" rel="noopener noreferrer" class="social-link-btn btn-youtube"><i class="fa-brands fa-youtube"></i> <span>قناة اليوتيوب (@Ahlaalaba)</span></a></li>
+            </ul>
+            <hr class="list-divider">
+        </div>
+        <p class="copyright">جميع الحقوق محفوظة &copy; 2026 - منصة مضيف أهل العباء</p>
+    </footer>
+
+</body>
+</html>
