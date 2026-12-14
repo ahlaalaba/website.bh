@@ -26,15 +26,34 @@
             overflow-x: hidden;
         }
 
+        @keyframes dividerGlow {
+            0%, 100% { opacity: 0.55; filter: brightness(0.95); }
+            50% { opacity: 1; filter: brightness(1.25); }
+        }
+
+        @keyframes fadeSlideRight {
+            0% { opacity: 0; transform: translateX(28px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeSlideUp {
+            0% { opacity: 0; transform: translateY(22px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes subtleBgFloat {
+            0%, 100% { background-position: center 45%; }
+            50% { background-position: center 55%; }
+        }
+
         .list-divider {
             border: 0;
             height: 2px;
             background: linear-gradient(to left, transparent, var(--accent-red), transparent);
             margin: 1.2rem 0;
-            opacity: 0.8;
+            animation: dividerGlow 3.2s ease-in-out infinite;
         }
 
-        /* البنر العلوي */
         .hero-banner {
             position: relative;
             width: 100%;
@@ -52,180 +71,99 @@
             justify-content: center;
             padding: 1.5rem 5%;
             border-bottom: 2px solid var(--border-color);
+            animation: subtleBgFloat 14s ease-in-out infinite;
         }
 
-        .banner-main-content {
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            width: 100%;
-        }
-
+        .banner-main-content { display: flex; align-items: center; justify-content: flex-start; width: 100%; }
         .right-logo-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            max-width: 550px;
-            text-align: right;
+            display: flex; flex-direction: column; align-items: flex-start; max-width: 550px;
+            animation: fadeSlideRight 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
-
         .main-logo-img {
-            width: 100%;
-            max-width: 320px;
-            height: auto;
-            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.85));
-            margin-bottom: 0.8rem;
+            width: 100%; max-width: 320px; height: auto;
+            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.85)); margin-bottom: 0.8rem;
+            transition: transform 0.35s ease;
         }
-
+        .main-logo-img:hover { transform: scale(1.03); }
         .banner-subtitle {
-            font-size: 1.05rem;
-            color: #e6dada;
-            background: rgba(0, 0, 0, 0.6);
-            padding: 8px 16px;
-            border-right: 4px solid var(--accent-red);
-            border-radius: 6px;
+            font-size: 1.05rem; background: rgba(0, 0, 0, 0.6);
+            padding: 8px 16px; border-right: 4px solid var(--accent-red); border-radius: 6px;
         }
 
-        /* المحتوى في الأعلى مباشرة */
         .top-content-container {
-            width: 90%;
-            max-width: 1100px;
-            margin: -2rem auto 2rem auto;
-            position: relative;
-            z-index: 3;
+            width: 90%; max-width: 1000px; margin: -2rem auto 2rem auto;
+            position: relative; z-index: 3;
+            animation: fadeSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         #about-us {
             background: linear-gradient(145deg, #1a0f0f, #120909);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 1.8rem;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+            border: 1px solid var(--border-color); border-radius: 16px;
+            padding: 1.8rem; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
         }
 
         .section-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1rem;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 0.8rem;
-            margin-bottom: 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 1rem; border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.8rem; margin-bottom: 1.5rem;
         }
 
-        .section-title {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.6rem;
-            font-weight: 800;
-        }
-
+        .section-title { display: flex; align-items: center; gap: 10px; font-size: 1.6rem; font-weight: 800; }
         .section-title i { color: var(--accent-red); }
 
-        .section-switch-list {
-            list-style: none;
-            display: flex;
-            gap: 0.6rem;
-            flex-wrap: wrap;
-        }
-
+        .section-switch-list { list-style: none; display: flex; gap: 0.6rem; flex-wrap: wrap; }
         .section-switch-list a {
-            color: var(--text-light);
-            text-decoration: none;
-            font-weight: 700;
-            padding: 6px 14px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--border-color);
-            font-size: 0.88rem;
-            transition: all 0.25s ease;
+            color: var(--text-light); text-decoration: none; font-weight: 700;
+            padding: 6px 14px; border-radius: 8px; background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-color); font-size: 0.88rem;
+            transition: transform 0.2s ease, background 0.25s ease;
         }
-
-        .section-switch-list a.active,
-        .section-switch-list a:hover {
-            background: var(--primary-red);
-        }
+        .section-switch-list a:hover { transform: translateY(-2px); background: var(--primary-red); }
+        .section-switch-list a.active { background: var(--primary-red); }
 
         .about-text {
-            color: #dfd7d7;
-            font-size: 1.08rem;
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
-            background: rgba(0, 0, 0, 0.35);
-            padding: 1.3rem;
-            border-radius: 12px;
+            color: #dfd7d7; font-size: 1.05rem; margin-bottom: 1.5rem; line-height: 1.8;
+            background: rgba(0, 0, 0, 0.35); padding: 1.2rem; border-radius: 12px;
             border-right: 4px solid var(--accent-red);
+            animation: fadeSlideUp 0.75s ease both;
         }
 
-        .about-grid {
-            list-style: none;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.3rem;
-        }
-
+        .about-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
         .about-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            padding: 1.4rem;
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px; padding: 1.3rem;
+            animation: fadeSlideUp 0.8s ease both;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
-
+        .about-card:nth-child(2) { animation-delay: 0.1s; }
+        .about-card:nth-child(3) { animation-delay: 0.2s; }
         .about-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-5px);
             border-color: var(--accent-red);
+            box-shadow: 0 10px 22px rgba(153, 0, 0, 0.25);
         }
-
-        .about-card h3 {
-            color: #ff6b6b;
-            font-size: 1.15rem;
-            margin-bottom: 0.6rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .about-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
+        .about-card h3 { color: #ff6b6b; font-size: 1.15rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px; }
+        .about-card p { color: var(--text-muted); font-size: 0.95rem; }
 
         footer {
-            background: #080404;
-            border-top: 2px solid var(--border-color);
-            padding: 2.2rem 5%;
-            text-align: center;
-            margin-top: 2rem;
+            background: #080404; border-top: 2px solid var(--border-color);
+            padding: 2.2rem 5%; text-align: center; margin-top: 2rem;
         }
-
         .footer-accounts-box { max-width: 750px; margin: 0 auto 1.2rem auto; }
-        .social-accounts-footer {
-            list-style: none;
-            display: flex;
-            justify-content: center;
-            gap: 1.2rem;
-            flex-wrap: wrap;
-        }
-
+        .social-accounts-footer { list-style: none; display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
         .social-link-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 11px 24px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            color: #fff;
+            display: inline-flex; align-items: center; gap: 10px; padding: 11px 24px;
+            border-radius: 50px; text-decoration: none; font-weight: 700; color: #fff;
             transition: transform 0.3s ease;
         }
-
+        .social-link-btn:hover { transform: translateY(-3px) scale(1.02); }
         .btn-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
         .btn-youtube { background: #ff0000; }
-        .social-link-btn:hover { transform: translateY(-3px); }
         .copyright { color: var(--text-muted); font-size: 0.9rem; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
 
         @media (max-width: 600px) {
             .main-logo-img { max-width: 250px; }
@@ -247,32 +185,36 @@
     <main class="top-content-container">
         <section id="about-us">
             <div class="section-header">
-                <h1 class="section-title">
-                    <i class="fa-solid fa-mosque"></i>
-                    معلومات عنا
-                </h1>
-
+                <h1 class="section-title"><i class="fa-solid fa-mosque"></i> معلومات عنا</h1>
                 <ul class="section-switch-list">
                     <li><a href="index.html">الرئيسية</a></li>
-                    <li><a href="social.html">التواصل الأجتماعي</a></li>
+                    <li><a href="social.html">التواصلا الأجتماعي</a></li>
                     <li><a href="news.html">الأخبار</a></li>
                     <li><a href="about.html" class="active">معلومات عنا</a></li>
                 </ul>
             </div>
 
             <p class="about-text">
-                <strong>معلومات عنا</strong> ترحب بكم في عودة أفتتاح مضيف أهل العباء البلاد القديم مملكة البحرين للفعاليات و اخبار و مواليد .
+                <strong>مضيف أهل العباء (عليهم السلام)</strong> هو مبادرة خدمية ومجتمعية تُعنى بإحياء المناسبات الدينية وتقديم الضيافة والخدمات التطوعية للزوار والمشاركين بروح التعاون والعطاء.
             </p>
 
             <ul class="about-grid">
- <footer>
+                <li class="about-card">
+                    <h3><i class="fa-solid fa-hand-holding-heart"></i> رسالتنا</h3>
+                    <p>معلومات عنا ترحب بكم في عودة أفتتاح مضيف أهل العباء البلاد القديم مملكة البحرين للفعاليات و اخبار و مواليد.</p>
+                </li>
+            </ul>
+            <hr class="list-divider">
+        </section>
+    </main>
+
+    <footer>
         <div class="footer-accounts-box">
             <ul class="social-accounts-footer">
                 <li><a href="https://www.instagram.com/ahlaalaba/" target="_blank" rel="noopener noreferrer" class="social-link-btn btn-instagram"><i class="fa-brands fa-instagram"></i> <span>حساب الإنستغرام (@ahlaalaba)</span></a></li>
                 <li><a href="https://www.youtube.com/@Ahlaalaba" target="_blank" rel="noopener noreferrer" class="social-link-btn btn-youtube"><i class="fa-brands fa-youtube"></i> <span>قناة اليوتيوب (@Ahlaalaba)</span></a></li>
             </ul>
             <hr class="list-divider">
-        </div>
         </div>
         <p class="copyright">جميع الحقوق محفوظة &copy; 2026 - منصة مضيف أهل العباء</p>
     </footer>
