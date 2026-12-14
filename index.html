@@ -26,12 +26,48 @@
             overflow-x: hidden;
         }
 
+        /* أنيميشن الخط الفاصل */
+        @keyframes dividerGlow {
+            0%, 100% { opacity: 0.55; filter: brightness(0.95); }
+            50% { opacity: 1; filter: brightness(1.25); }
+        }
+
+        /* أنيميشن دخول العناصر من اليمين */
+        @keyframes fadeSlideRight {
+            0% {
+                opacity: 0;
+                transform: translateX(28px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* أنيميشن صعود الصندوق */
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* أنيميشن حركة خفيفة للخلفية */
+        @keyframes subtleBgFloat {
+            0%, 100% { background-position: center 45%; }
+            50% { background-position: center 55%; }
+        }
+
         .list-divider {
             border: 0;
             height: 2px;
             background: linear-gradient(to left, transparent, var(--accent-red), transparent);
             margin: 1.2rem 0;
-            opacity: 0.8;
+            animation: dividerGlow 3.2s ease-in-out infinite;
         }
 
         /* البنر العلوي */
@@ -52,6 +88,7 @@
             justify-content: center;
             padding: 1.5rem 5%;
             border-bottom: 2px solid var(--border-color);
+            animation: subtleBgFloat 14s ease-in-out infinite;
         }
 
         .banner-main-content {
@@ -67,6 +104,7 @@
             align-items: flex-start;
             max-width: 550px;
             text-align: right;
+            animation: fadeSlideRight 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         .main-logo-img {
@@ -75,6 +113,12 @@
             height: auto;
             filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.85));
             margin-bottom: 0.8rem;
+            transition: transform 0.35s ease, filter 0.35s ease;
+        }
+
+        .main-logo-img:hover {
+            transform: scale(1.03);
+            filter: drop-shadow(0 10px 24px rgba(217, 30, 24, 0.45));
         }
 
         .banner-subtitle {
@@ -84,6 +128,7 @@
             padding: 8px 16px;
             border-right: 4px solid var(--accent-red);
             border-radius: 6px;
+            animation: fadeSlideRight 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         /* الأقسام في أعلى المحتوى مباشرة */
@@ -93,6 +138,7 @@
             margin: -2rem auto 2rem auto;
             position: relative;
             z-index: 3;
+            animation: fadeSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         .sections-box {
@@ -140,16 +186,17 @@
             color: var(--text-light);
             text-decoration: none;
             font-weight: 700;
-            transition: all 0.25s ease;
+            transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .menu-pill-link i { color: #ff6b6b; }
+        .menu-pill-link i { color: #ff6b6b; transition: transform 0.25s ease, color 0.25s ease; }
         .menu-pill-link:hover {
             background: var(--primary-red);
             border-color: var(--accent-red);
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(153, 0, 0, 0.35);
         }
-        .menu-pill-link:hover i { color: #fff; }
+        .menu-pill-link:hover i { color: #fff; transform: scale(1.12); }
 
         footer {
             background: #080404;
@@ -177,13 +224,20 @@
             text-decoration: none;
             font-weight: 700;
             color: #fff;
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .btn-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
         .btn-youtube { background: #ff0000; }
-        .social-link-btn:hover { transform: translateY(-3px); }
+        .social-link-btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(217, 30, 24, 0.35);
+        }
         .copyright { color: var(--text-muted); font-size: 0.9rem; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
 
         @media (max-width: 600px) {
             .main-logo-img { max-width: 260px; }
@@ -240,7 +294,6 @@
                 <li><a href="https://www.youtube.com/@Ahlaalaba" target="_blank" rel="noopener noreferrer" class="social-link-btn btn-youtube"><i class="fa-brands fa-youtube"></i> <span>قناة اليوتيوب (@Ahlaalaba)</span></a></li>
             </ul>
             <hr class="list-divider">
-        </div>
         </div>
         <p class="copyright">جميع الحقوق محفوظة &copy; 2026 - منصة مضيف أهل العباء</p>
     </footer>
